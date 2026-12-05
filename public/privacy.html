@@ -6,7 +6,7 @@
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
 
     <title>Privacy Policy | CyberSafe</title>
-    <meta name="description" content="Read the CyberSafe Privacy Policy to understand how personal information is collected, processed, and protected.">
+    <meta name="description" content="Read how CyberSafe collects, uses, processes, and protects your personal information.">
 
     <style>
         * {
@@ -16,162 +16,249 @@
         }
 
         body {
-            font-family: Arial, Helvetica, sans-serif;
-            background: #080f1e;
-            color: #dbe4f0;
-            line-height: 1.8;
+            font-family: "Segoe UI", Arial, sans-serif;
+            background: #f1f5fb;
+            color: #344054;
+            line-height: 1.75;
         }
 
         header {
-            background: #101b30;
-            border-bottom: 1px solid #263750;
-            padding: 20px 8%;
+            background: #ffffff;
+            border-bottom: 1px solid #e5eaf2;
+            position: sticky;
+            top: 0;
+            z-index: 10;
         }
 
         .navbar {
-            max-width: 1100px;
+            max-width: 1150px;
             margin: auto;
+            padding: 18px 25px;
             display: flex;
             justify-content: space-between;
             align-items: center;
-            gap: 15px;
         }
 
         .logo {
-            color: #ffffff;
+            color: #14213d;
             font-size: 25px;
-            font-weight: bold;
+            font-weight: 750;
             text-decoration: none;
+            letter-spacing: -0.6px;
         }
 
         .logo span {
-            color: #38bdf8;
+            color: #2878e5;
         }
 
         .back-link {
-            color: #7dd3fc;
+            color: #2878e5;
             text-decoration: none;
             font-size: 14px;
+            font-weight: 600;
+            padding: 9px 16px;
+            border-radius: 8px;
+            background: #edf5ff;
+            transition: 0.2s ease;
         }
 
         .back-link:hover {
-            color: #ffffff;
+            background: #dcecff;
         }
 
         main {
-            max-width: 900px;
-            margin: 55px auto;
+            max-width: 1000px;
+            margin: 48px auto;
             padding: 0 22px;
         }
 
         .policy-card {
-            background: #111e33;
-            border: 1px solid #263750;
-            border-radius: 16px;
-            padding: 45px;
+            background: #ffffff;
+            border: 1px solid #e5eaf2;
+            border-radius: 15px;
+            padding: 45px 55px;
+            box-shadow: 0 8px 30px rgba(24, 45, 80, 0.06);
         }
 
         .heading {
-            text-align: center;
-            margin-bottom: 35px;
-            padding-bottom: 25px;
-            border-bottom: 1px solid #2b3d57;
+            padding-bottom: 28px;
+            margin-bottom: 30px;
+            border-bottom: 1px solid #e9edf4;
         }
 
-        .heading h1 {
-            color: #ffffff;
-            font-size: 34px;
+        .eyebrow {
+            display: inline-block;
+            color: #2878e5;
+            background: #edf5ff;
+            padding: 5px 12px;
+            border-radius: 20px;
+            font-size: 11px;
+            font-weight: 700;
+            letter-spacing: 1px;
+            text-transform: uppercase;
+            margin-bottom: 13px;
+        }
+
+        h1 {
+            color: #14213d;
+            font-size: 36px;
+            font-weight: 750;
+            letter-spacing: -1px;
+            line-height: 1.3;
             margin-bottom: 10px;
         }
 
-        .heading p {
-            color: #94a3b8;
+        .updated {
+            color: #8994a7;
             font-size: 13px;
         }
 
         .intro {
-            color: #cbd5e1;
-            margin-bottom: 30px;
+            background: #f0f6ff;
+            border-left: 4px solid #3985e8;
+            padding: 19px 22px;
+            border-radius: 7px;
+            margin-bottom: 38px;
+            color: #43546d;
+            font-size: 15px;
         }
 
-        section {
-            margin-bottom: 28px;
+        .policy-section {
+            margin-bottom: 31px;
         }
 
-        section h2 {
-            color: #7dd3fc;
-            font-size: 19px;
-            margin-bottom: 10px;
-        }
-
-        section p {
-            color: #cbd5e1;
+        .policy-section h2 {
+            display: flex;
+            align-items: center;
+            gap: 12px;
+            color: #172b4d;
+            font-size: 18px;
+            font-weight: 700;
             margin-bottom: 12px;
-            font-size: 15px;
         }
 
-        ul {
-            padding-left: 25px;
-            color: #cbd5e1;
+        .section-number {
+            min-width: 29px;
+            height: 29px;
+            display: inline-flex;
+            justify-content: center;
+            align-items: center;
+            border-radius: 8px;
+            background: #eaf2ff;
+            color: #2878e5;
+            font-size: 12px;
+            font-weight: 750;
         }
 
-        li {
-            margin-bottom: 7px;
-            font-size: 15px;
+        .policy-section p {
+            color: #566477;
+            font-size: 14.5px;
+            margin-bottom: 11px;
+        }
+
+        .policy-section ul {
+            padding-left: 23px;
+            margin: 10px 0 14px;
+        }
+
+        .policy-section li {
+            color: #566477;
+            font-size: 14.5px;
+            margin-bottom: 8px;
+            padding-left: 3px;
+        }
+
+        .policy-section li::marker {
+            color: #3985e8;
         }
 
         strong {
-            color: #ffffff;
+            color: #263b5a;
         }
 
-        .contact {
-            background: #172942;
-            border: 1px solid #2c4564;
-            padding: 20px;
+        a {
+            color: #2878e5;
+        }
+
+        a:hover {
+            color: #1458b5;
+        }
+
+        .contact-box {
+            background: #f7f9fd;
+            border: 1px solid #e5eaf2;
             border-radius: 10px;
+            padding: 20px 23px;
         }
 
-        .contact a {
-            color: #7dd3fc;
+        .contact-box p {
+            margin-bottom: 6px;
+        }
+
+        .related-links {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 12px;
+            margin-top: 14px;
+        }
+
+        .related-links a {
             text-decoration: none;
+            background: #edf5ff;
+            padding: 8px 14px;
+            border-radius: 7px;
+            font-size: 13px;
+            font-weight: 600;
         }
 
-        .contact a:hover {
-            text-decoration: underline;
+        .related-links a:hover {
+            background: #dcecff;
         }
 
         footer {
             text-align: center;
             padding: 25px 15px;
-            border-top: 1px solid #263750;
-            color: #94a3b8;
+            color: #8490a3;
             font-size: 13px;
+            border-top: 1px solid #e3e9f2;
+            background: #ffffff;
         }
 
-        @media (max-width: 600px) {
-            header {
-                padding: 17px 20px;
+        @media (max-width: 650px) {
+            .navbar {
+                padding: 15px 18px;
             }
 
             .logo {
-                font-size: 21px;
+                font-size: 22px;
+            }
+
+            .back-link {
+                font-size: 12px;
+                padding: 8px 11px;
             }
 
             main {
-                margin: 30px auto;
-                padding: 0 14px;
+                margin: 25px auto;
+                padding: 0 13px;
             }
 
             .policy-card {
-                padding: 25px 19px;
+                padding: 27px 19px;
+                border-radius: 11px;
             }
 
-            .heading h1 {
-                font-size: 27px;
+            h1 {
+                font-size: 29px;
             }
 
-            section h2 {
-                font-size: 17px;
+            .policy-section h2 {
+                font-size: 16px;
+            }
+
+            .policy-section p,
+            .policy-section li {
+                font-size: 14px;
             }
         }
     </style>
@@ -190,174 +277,284 @@
     <article class="policy-card">
 
         <div class="heading">
+            <span class="eyebrow">Legal Information</span>
             <h1>Privacy Policy</h1>
-            <p>Effective Date: December 5, 2026</p>
-            <p>Last Updated: December 5, 2026</p>
+            <p class="updated">
+                Effective Date: December 5, 2026
+                &nbsp; | &nbsp;
+                Last Updated: December 5, 2026
+            </p>
         </div>
 
-        <p class="intro">
-            CyberSafe ("we", "our", or "us") respects your privacy
-            and is committed to protecting your personal information.
-            This Privacy Policy explains how information is collected,
-            used, processed, and protected when you access or use
-            our website and services.
-        </p>
+        <div class="intro">
+            CyberSafe respects your privacy and is committed to
+            handling your personal information responsibly.
+            This Privacy Policy explains what information may be
+            collected, how it is used, how it is processed, and
+            the choices available to you when using our platform.
+        </div>
 
-        <section>
-            <h2>1. Information We Collect</h2>
-            <p>Depending on how you use CyberSafe, we may collect or process:</p>
+        <section class="policy-section">
+            <h2><span class="section-number">01</span> Introduction</h2>
+            <p>
+                CyberSafe is a cybersecurity awareness platform
+                designed to help users understand potential online
+                threats through message analysis, URL analysis,
+                screenshot text extraction, and educational resources.
+            </p>
+            <p>
+                This policy applies to visitors and users accessing
+                the CyberSafe website and its available services.
+            </p>
+        </section>
+
+        <section class="policy-section">
+            <h2><span class="section-number">02</span> Information We Collect</h2>
+            <p>
+                Depending on how you use CyberSafe, we may collect
+                or process the following categories of information:
+            </p>
             <ul>
-                <li><strong>Personal Information:</strong> Name and email address provided during registration or login.</li>
-                <li><strong>User-Submitted Information:</strong> Messages, URLs, and screenshots voluntarily submitted for analysis.</li>
-                <li><strong>Technical Information:</strong> Basic browser, device, and website usage information where collected.</li>
+                <li>
+                    <strong>Personal Information:</strong>
+                    Name and email address provided during account
+                    registration or authentication.
+                </li>
+                <li>
+                    <strong>User-Submitted Information:</strong>
+                    Messages, URLs, screenshots, and other content
+                    voluntarily submitted for analysis.
+                </li>
+                <li>
+                    <strong>Technical Information:</strong>
+                    Basic browser, device, and website usage
+                    information where collected.
+                </li>
+                <li>
+                    <strong>Authentication Information:</strong>
+                    Account and session-related information
+                    required to provide login functionality.
+                </li>
             </ul>
         </section>
 
-        <section>
-            <h2>2. How We Use Your Information</h2>
-            <p>Information may be used for the following purposes:</p>
+        <section class="policy-section">
+            <h2><span class="section-number">03</span> How We Use Your Information</h2>
+            <p>
+                Information processed through CyberSafe may be
+                used for purposes including:
+            </p>
             <ul>
-                <li>To create and manage user accounts.</li>
-                <li>To authenticate users and provide access to services.</li>
-                <li>To analyse submitted messages and URLs for suspicious indicators.</li>
-                <li>To extract text from submitted screenshots.</li>
-                <li>To maintain website functionality and security.</li>
-                <li>To respond to enquiries and support requests.</li>
+                <li>Creating and managing user accounts.</li>
+                <li>Authenticating users and providing access to services.</li>
+                <li>Analysing submitted messages and URLs for suspicious indicators.</li>
+                <li>Extracting visible text from submitted screenshots.</li>
+                <li>Maintaining website functionality and security.</li>
+                <li>Responding to enquiries and support requests.</li>
+                <li>Improving the reliability and performance of the platform.</li>
             </ul>
         </section>
 
-        <section>
-            <h2>3. Google Account Authentication</h2>
+        <section class="policy-section">
+            <h2><span class="section-number">04</span> Google Account Authentication</h2>
             <p>
                 CyberSafe provides Google Sign-In as an authentication
-                option. When you choose this option, certain account
-                information, such as your name and email address, may
-                be shared with CyberSafe according to the permissions
-                displayed during authentication.
+                option. If you choose to sign in using Google,
+                certain account information, such as your name
+                and email address, may be shared with CyberSafe
+                according to the permissions displayed during
+                the authentication process.
             </p>
             <p>
-                CyberSafe does not receive your Google account password
-                through Google Sign-In.
+                CyberSafe does not receive your Google account
+                password through Google Sign-In.
             </p>
         </section>
 
-        <section>
-            <h2>4. Third-Party Services</h2>
-            <p>CyberSafe uses third-party services to support its functionality:</p>
+        <section class="policy-section">
+            <h2><span class="section-number">05</span> Third-Party Services</h2>
+            <p>
+                CyberSafe uses third-party services to support
+                certain features and operations.
+            </p>
             <ul>
-                <li><strong>Supabase:</strong> Used for user authentication and account-related services.</li>
-                <li><strong>Google Sign-In:</strong> Used to authenticate users through Google accounts.</li>
-                <li><strong>Google Gemini API:</strong> Used to extract visible text from screenshots submitted for analysis.</li>
+                <li>
+                    <strong>Supabase:</strong>
+                    Used for user authentication and account-related services.
+                </li>
+                <li>
+                    <strong>Google Sign-In:</strong>
+                    Used to authenticate users through their Google accounts.
+                </li>
+                <li>
+                    <strong>Google Gemini API:</strong>
+                    Used to extract visible text from screenshots
+                    submitted for analysis.
+                </li>
             </ul>
             <p>
-                These providers may process information according to
-                their respective privacy policies and terms of service.
+                These providers may process information according
+                to their respective privacy policies and terms
+                of service.
             </p>
         </section>
 
-        <section>
-            <h2>5. Data Processing and Storage</h2>
+        <section class="policy-section">
+            <h2><span class="section-number">06</span> Screenshot and Content Processing</h2>
+            <p>
+                When a user submits a screenshot, CyberSafe may
+                use an AI-powered service to extract visible text
+                from the image. The extracted text may then be
+                passed through the platform's existing analysis
+                functionality.
+            </p>
+            <p>
+                Text extraction may contain errors or omissions.
+                Users should review the extracted information
+                before relying on it.
+            </p>
+        </section>
+
+        <section class="policy-section">
+            <h2><span class="section-number">07</span> Data Processing and Storage</h2>
             <p>
                 Information submitted to CyberSafe may be processed
-                to provide requested features and analysis.
-                The processing and storage of messages, URLs, and
-                screenshots depend on the features used and the
-                technical configuration of the platform.
+                to provide the requested features and services.
+                The storage and retention of information depend
+                on the feature being used and the technical
+                configuration of the platform and its providers.
             </p>
-        </section>
-
-        <section>
-            <h2>6. Data Sharing</h2>
             <p>
-                We do not sell or rent users' personal information.
-                Information may be processed by service providers
-                when necessary to operate CyberSafe, provide requested
-                functionality, maintain security, or comply with
-                applicable legal requirements.
+                Third-party providers may also process information
+                according to their own service terms and privacy
+                practices.
             </p>
         </section>
 
-        <section>
-            <h2>7. Data Security</h2>
+        <section class="policy-section">
+            <h2><span class="section-number">08</span> Data Sharing and Disclosure</h2>
+            <p>
+                CyberSafe does not sell or rent users' personal
+                information. Information may be shared or processed
+                in limited circumstances, including:
+            </p>
+            <ul>
+                <li>When required to provide a requested service.</li>
+                <li>With service providers supporting platform functionality.</li>
+                <li>When required by applicable law or legal process.</li>
+                <li>When necessary to protect platform security and prevent misuse.</li>
+            </ul>
+        </section>
+
+        <section class="policy-section">
+            <h2><span class="section-number">09</span> Data Security</h2>
             <p>
                 We take reasonable technical and organisational
                 measures to protect information against unauthorised
                 access, alteration, disclosure, loss, or misuse.
-                However, no method of electronic storage or internet
-                transmission can be guaranteed to be completely secure.
+            </p>
+            <p>
+                However, no method of electronic storage or
+                internet transmission can be guaranteed to be
+                completely secure.
             </p>
         </section>
 
-        <section>
-            <h2>8. Data Retention and Deletion</h2>
+        <section class="policy-section">
+            <h2><span class="section-number">10</span> Data Retention and Deletion</h2>
             <p>
-                Personal information is retained only for as long
-                as necessary for the purposes described in this policy,
-                subject to applicable legal and operational requirements
-                and the retention practices of our service providers.
+                Personal information may be retained for as long
+                as necessary to provide services, maintain
+                functionality, meet operational requirements,
+                or comply with applicable legal obligations.
             </p>
             <p>
-                Users may contact us to request access to, correction
-                of, or deletion of their personal information, subject
-                to applicable law and verification requirements.
+                Users may contact us to request access to,
+                correction of, or deletion of their personal
+                information, subject to applicable law and
+                verification requirements.
             </p>
         </section>
 
-        <section>
-            <h2>9. User Privacy Rights</h2>
-            <p>Depending on applicable law, users may have the right to:</p>
+        <section class="policy-section">
+            <h2><span class="section-number">11</span> Your Privacy Rights</h2>
+            <p>
+                Depending on applicable law, you may have
+                the right to:
+            </p>
             <ul>
-                <li>Request access to their personal information.</li>
+                <li>Request access to your personal information.</li>
                 <li>Request correction of inaccurate information.</li>
                 <li>Request deletion of personal information.</li>
-                <li>Raise concerns about how their information is processed.</li>
+                <li>Raise concerns about how your information is processed.</li>
+                <li>Contact us regarding privacy-related questions.</li>
             </ul>
         </section>
 
-        <section>
-            <h2>10. Children's Privacy</h2>
+        <section class="policy-section">
+            <h2><span class="section-number">12</span> Children's Privacy</h2>
             <p>
                 CyberSafe is not specifically designed to collect
-                personal information from children. We do not knowingly
-                collect personal information from children in violation
-                of applicable laws.
+                personal information from children. We do not
+                knowingly collect personal information from
+                children in violation of applicable laws.
             </p>
         </section>
 
-        <section>
-            <h2>11. External Links</h2>
+        <section class="policy-section">
+            <h2><span class="section-number">13</span> External Links</h2>
             <p>
                 Our website may contain links to external websites
-                and third-party services. We are not responsible for
-                the privacy practices or content of those websites.
-                Users should review their privacy policies separately.
+                and third-party services. We are not responsible
+                for the privacy practices, security, or content
+                of those external websites.
             </p>
-        </section>
-
-        <section>
-            <h2>12. Changes to This Privacy Policy</h2>
             <p>
-                We may update this Privacy Policy from time to time
-                to reflect changes in our services or privacy practices.
-                Updated versions will be published on this page with
-                a revised effective date.
+                We recommend reviewing the privacy policies
+                of third-party websites before sharing
+                personal information with them.
             </p>
         </section>
 
-        <section>
-            <h2>13. Contact Information</h2>
-            <div class="contact">
+        <section class="policy-section">
+            <h2><span class="section-number">14</span> Changes to This Privacy Policy</h2>
+            <p>
+                We may update this Privacy Policy from time
+                to time to reflect changes in our services,
+                technology, or privacy practices.
+            </p>
+            <p>
+                Updated versions will be published on this page
+                with a revised effective date. We encourage users
+                to review this page periodically.
+            </p>
+        </section>
+
+        <section class="policy-section">
+            <h2><span class="section-number">15</span> Contact Us</h2>
+            <div class="contact-box">
                 <p><strong>CyberSafe Support</strong></p>
-                <p>Email:
+                <p>
+                    Email:
                     <a href="mailto:cybersafe.support@gmail.com">
                         cybersafe.support@gmail.com
                     </a>
                 </p>
-                <p>Website:
+                <p>
+                    Website:
                     <a href="https://cyber--safe.vercel.app/">
                         https://cyber--safe.vercel.app/
                     </a>
                 </p>
+            </div>
+        </section>
+
+        <section class="policy-section">
+            <h2><span class="section-number">16</span> Related Policies</h2>
+            <p>Explore our other policies:</p>
+            <div class="related-links">
+                <a href="/terms.html">Terms & Conditions</a>
+                <a href="/cookies.html">Cookie Policy</a>
             </div>
         </section>
 

@@ -6,7 +6,7 @@
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
 
     <title>Terms & Conditions | CyberSafe</title>
-    <meta name="description" content="Read the Terms and Conditions governing the use of CyberSafe and its cybersecurity awareness and analysis services.">
+    <meta name="description" content="Read the terms and conditions governing the use of the CyberSafe platform and its services.">
 
     <style>
         * {
@@ -16,162 +16,249 @@
         }
 
         body {
-            font-family: Arial, Helvetica, sans-serif;
-            background: #080f1e;
-            color: #dbe4f0;
-            line-height: 1.8;
+            font-family: "Segoe UI", Arial, sans-serif;
+            background: #f1f5fb;
+            color: #344054;
+            line-height: 1.75;
         }
 
         header {
-            background: #101b30;
-            border-bottom: 1px solid #263750;
-            padding: 20px 8%;
+            background: #ffffff;
+            border-bottom: 1px solid #e5eaf2;
+            position: sticky;
+            top: 0;
+            z-index: 10;
         }
 
         .navbar {
-            max-width: 1100px;
+            max-width: 1150px;
             margin: auto;
+            padding: 18px 25px;
             display: flex;
             justify-content: space-between;
             align-items: center;
-            gap: 15px;
         }
 
         .logo {
-            color: #ffffff;
+            color: #14213d;
             font-size: 25px;
-            font-weight: bold;
+            font-weight: 750;
             text-decoration: none;
+            letter-spacing: -0.6px;
         }
 
         .logo span {
-            color: #38bdf8;
+            color: #2878e5;
         }
 
         .back-link {
-            color: #7dd3fc;
+            color: #2878e5;
             text-decoration: none;
             font-size: 14px;
+            font-weight: 600;
+            padding: 9px 16px;
+            border-radius: 8px;
+            background: #edf5ff;
+            transition: 0.2s ease;
         }
 
         .back-link:hover {
-            color: #ffffff;
+            background: #dcecff;
         }
 
         main {
-            max-width: 900px;
-            margin: 55px auto;
+            max-width: 1000px;
+            margin: 48px auto;
             padding: 0 22px;
         }
 
-        .terms-card {
-            background: #111e33;
-            border: 1px solid #263750;
-            border-radius: 16px;
-            padding: 45px;
+        .policy-card {
+            background: #ffffff;
+            border: 1px solid #e5eaf2;
+            border-radius: 15px;
+            padding: 45px 55px;
+            box-shadow: 0 8px 30px rgba(24, 45, 80, 0.06);
         }
 
         .heading {
-            text-align: center;
-            margin-bottom: 35px;
-            padding-bottom: 25px;
-            border-bottom: 1px solid #2b3d57;
+            padding-bottom: 28px;
+            margin-bottom: 30px;
+            border-bottom: 1px solid #e9edf4;
         }
 
-        .heading h1 {
-            color: #ffffff;
-            font-size: 34px;
+        .eyebrow {
+            display: inline-block;
+            color: #2878e5;
+            background: #edf5ff;
+            padding: 5px 12px;
+            border-radius: 20px;
+            font-size: 11px;
+            font-weight: 700;
+            letter-spacing: 1px;
+            text-transform: uppercase;
+            margin-bottom: 13px;
+        }
+
+        h1 {
+            color: #14213d;
+            font-size: 36px;
+            font-weight: 750;
+            letter-spacing: -1px;
+            line-height: 1.3;
             margin-bottom: 10px;
         }
 
-        .heading p {
-            color: #94a3b8;
+        .updated {
+            color: #8994a7;
             font-size: 13px;
         }
 
         .intro {
-            color: #cbd5e1;
-            margin-bottom: 30px;
+            background: #f0f6ff;
+            border-left: 4px solid #3985e8;
+            padding: 19px 22px;
+            border-radius: 7px;
+            margin-bottom: 38px;
+            color: #43546d;
+            font-size: 15px;
         }
 
-        section {
-            margin-bottom: 28px;
+        .policy-section {
+            margin-bottom: 31px;
         }
 
-        section h2 {
-            color: #7dd3fc;
-            font-size: 19px;
-            margin-bottom: 10px;
-        }
-
-        section p {
-            color: #cbd5e1;
+        .policy-section h2 {
+            display: flex;
+            align-items: center;
+            gap: 12px;
+            color: #172b4d;
+            font-size: 18px;
+            font-weight: 700;
             margin-bottom: 12px;
-            font-size: 15px;
         }
 
-        ul {
-            padding-left: 25px;
-            color: #cbd5e1;
+        .section-number {
+            min-width: 29px;
+            height: 29px;
+            display: inline-flex;
+            justify-content: center;
+            align-items: center;
+            border-radius: 8px;
+            background: #eaf2ff;
+            color: #2878e5;
+            font-size: 12px;
+            font-weight: 750;
         }
 
-        li {
-            margin-bottom: 7px;
-            font-size: 15px;
+        .policy-section p {
+            color: #566477;
+            font-size: 14.5px;
+            margin-bottom: 11px;
+        }
+
+        .policy-section ul {
+            padding-left: 23px;
+            margin: 10px 0 14px;
+        }
+
+        .policy-section li {
+            color: #566477;
+            font-size: 14.5px;
+            margin-bottom: 8px;
+            padding-left: 3px;
+        }
+
+        .policy-section li::marker {
+            color: #3985e8;
         }
 
         strong {
-            color: #ffffff;
+            color: #263b5a;
         }
 
-        .contact {
-            background: #172942;
-            border: 1px solid #2c4564;
-            padding: 20px;
+        a {
+            color: #2878e5;
+        }
+
+        a:hover {
+            color: #1458b5;
+        }
+
+        .contact-box {
+            background: #f7f9fd;
+            border: 1px solid #e5eaf2;
             border-radius: 10px;
+            padding: 20px 23px;
         }
 
-        .contact a {
-            color: #7dd3fc;
+        .contact-box p {
+            margin-bottom: 6px;
+        }
+
+        .related-links {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 12px;
+            margin-top: 14px;
+        }
+
+        .related-links a {
             text-decoration: none;
+            background: #edf5ff;
+            padding: 8px 14px;
+            border-radius: 7px;
+            font-size: 13px;
+            font-weight: 600;
         }
 
-        .contact a:hover {
-            text-decoration: underline;
+        .related-links a:hover {
+            background: #dcecff;
         }
 
         footer {
             text-align: center;
             padding: 25px 15px;
-            border-top: 1px solid #263750;
-            color: #94a3b8;
+            color: #8490a3;
             font-size: 13px;
+            border-top: 1px solid #e3e9f2;
+            background: #ffffff;
         }
 
-        @media (max-width: 600px) {
-            header {
-                padding: 17px 20px;
+        @media (max-width: 650px) {
+            .navbar {
+                padding: 15px 18px;
             }
 
             .logo {
-                font-size: 21px;
+                font-size: 22px;
+            }
+
+            .back-link {
+                font-size: 12px;
+                padding: 8px 11px;
             }
 
             main {
-                margin: 30px auto;
-                padding: 0 14px;
+                margin: 25px auto;
+                padding: 0 13px;
             }
 
-            .terms-card {
-                padding: 25px 19px;
+            .policy-card {
+                padding: 27px 19px;
+                border-radius: 11px;
             }
 
-            .heading h1 {
-                font-size: 27px;
+            h1 {
+                font-size: 29px;
             }
 
-            section h2 {
-                font-size: 17px;
+            .policy-section h2 {
+                font-size: 16px;
+            }
+
+            .policy-section p,
+            .policy-section li {
+                font-size: 14px;
             }
         }
     </style>
@@ -187,251 +274,297 @@
 </header>
 
 <main>
-    <article class="terms-card">
+    <article class="policy-card">
 
         <div class="heading">
+            <span class="eyebrow">Legal Information</span>
             <h1>Terms & Conditions</h1>
-            <p>Effective Date: December 5, 2026</p>
-            <p>Last Updated: December 5, 2026</p>
+            <p class="updated">
+                Effective Date: December 5, 2026
+                &nbsp; | &nbsp;
+                Last Updated: December 5, 2026
+            </p>
         </div>
 
-        <p class="intro">
-            Welcome to CyberSafe. These Terms and Conditions govern
-            your access to and use of the CyberSafe website and its
-            features. By accessing or using our platform, you agree
-            to follow these terms. If you do not agree with these
-            terms, please discontinue using the service.
-        </p>
+        <div class="intro">
+            Welcome to CyberSafe. These Terms & Conditions
+            explain the rules and responsibilities that apply
+            when accessing or using our website and services.
+            Please read them carefully before using the platform.
+        </div>
 
-        <section>
-            <h2>1. About CyberSafe</h2>
+        <section class="policy-section">
+            <h2><span class="section-number">01</span> About CyberSafe</h2>
             <p>
                 CyberSafe is a cybersecurity awareness platform
-                designed to help users understand potential online
-                threats. It provides features for analysing messages,
-                checking URLs, extracting text from screenshots,
-                and accessing cybersecurity awareness information.
+                designed to help users recognise potential online
+                threats through message analysis, URL analysis,
+                screenshot text extraction, and educational resources.
+            </p>
+            <p>
+                The platform provides informational tools to support
+                safer online behaviour and improve cybersecurity awareness.
             </p>
         </section>
 
-        <section>
-            <h2>2. Acceptance of Terms</h2>
+        <section class="policy-section">
+            <h2><span class="section-number">02</span> Acceptance of Terms</h2>
             <p>
-                By visiting, registering for, or using CyberSafe,
-                you acknowledge that you have read, understood,
-                and agreed to these Terms and Conditions and our
-                Privacy Policy.
+                By accessing or using CyberSafe, you acknowledge
+                that you have read, understood, and agreed to
+                these Terms & Conditions.
+            </p>
+            <p>
+                If you do not agree with these terms, please
+                discontinue using the platform.
             </p>
         </section>
 
-        <section>
-            <h2>3. Eligibility and User Accounts</h2>
+        <section class="policy-section">
+            <h2><span class="section-number">03</span> Eligibility and User Accounts</h2>
             <p>
-                You are responsible for providing accurate information
-                when creating or accessing an account. You must keep
-                your login credentials secure and are responsible
-                for activity carried out through your account.
+                Certain features may require you to create an
+                account or sign in using an available authentication
+                method.
             </p>
             <ul>
-                <li>Do not share your account credentials with unauthorised people.</li>
-                <li>Do not impersonate another individual.</li>
-                <li>Notify us if you suspect unauthorised account access.</li>
-                <li>Use only accounts and authentication methods that you are authorised to access.</li>
+                <li>Provide accurate information when creating an account.</li>
+                <li>Keep your account credentials and access secure.</li>
+                <li>Do not impersonate another person or misuse another user's account.</li>
+                <li>Notify us if you become aware of unauthorised account access.</li>
             </ul>
+            <p>
+                You are responsible for activities performed
+                through your account, subject to applicable law.
+            </p>
         </section>
 
-        <section>
-            <h2>4. Permitted Use</h2>
+        <section class="policy-section">
+            <h2><span class="section-number">04</span> Permitted Use</h2>
             <p>
-                You agree to use CyberSafe only for lawful purposes
-                and in a responsible manner. The platform is intended
-                for cybersecurity awareness and educational purposes.
+                You agree to use CyberSafe only for lawful
+                purposes and in a responsible manner.
             </p>
             <p>You must not:</p>
             <ul>
-                <li>Use the platform for unlawful, fraudulent, or harmful activities.</li>
-                <li>Attempt to gain unauthorised access to the website, servers, or accounts.</li>
-                <li>Interfere with the normal operation or security of the platform.</li>
+                <li>Use the platform for illegal activities or fraudulent purposes.</li>
+                <li>Attempt to gain unauthorised access to the website or its systems.</li>
+                <li>Disrupt, damage, or interfere with platform functionality.</li>
                 <li>Upload malicious files or harmful content.</li>
-                <li>Misuse the platform to harass, threaten, or harm others.</li>
-                <li>Attempt to bypass security controls or exploit platform vulnerabilities.</li>
+                <li>Attempt to misuse, reverse engineer, or exploit platform features.</li>
+                <li>Use the service to violate another person's rights or privacy.</li>
             </ul>
         </section>
 
-        <section>
-            <h2>5. Message and URL Analysis</h2>
+        <section class="policy-section">
+            <h2><span class="section-number">05</span> Message and URL Analysis</h2>
             <p>
                 CyberSafe provides tools that analyse submitted
                 messages and URLs for potentially suspicious
-                indicators. Results are generated using predefined
-                analysis rules and should be treated as guidance
-                rather than a definitive security assessment.
+                indicators using predefined rules and analysis logic.
             </p>
             <p>
-                CyberSafe does not guarantee that every fraudulent,
-                malicious, or suspicious message or website will
-                be identified. Users should independently verify
-                important messages and links before taking action.
-            </p>
-        </section>
-
-        <section>
-            <h2>6. Screenshot Text Extraction</h2>
-            <p>
-                CyberSafe may use third-party AI services to extract
-                visible text from screenshots submitted by users.
-                Extracted text may then be processed by the platform's
-                existing analysis features.
+                Results are provided for informational and
+                cybersecurity awareness purposes. They are not
+                a guarantee that a message, website, or link
+                is safe or harmful.
             </p>
             <p>
-                Text extraction may be incomplete or inaccurate.
-                Users should review extracted information before
-                relying on it.
+                Users should independently verify suspicious
+                communications and avoid sharing sensitive
+                information with untrusted sources.
             </p>
         </section>
 
-        <section>
-            <h2>7. No Guarantee of Security</h2>
+        <section class="policy-section">
+            <h2><span class="section-number">06</span> Screenshot Text Extraction</h2>
             <p>
-                CyberSafe is intended to support online safety
-                awareness. It is not a substitute for professional
+                CyberSafe may provide a feature that extracts
+                visible text from screenshots submitted by users
+                using an AI-powered third-party service.
+            </p>
+            <p>
+                Extracted text may be incomplete or inaccurate.
+                Users are responsible for reviewing the extracted
+                information before relying on it.
+            </p>
+            <p>
+                Do not upload screenshots containing sensitive
+                personal, financial, medical, or confidential
+                information unless you are comfortable with
+                the processing described in our Privacy Policy.
+            </p>
+        </section>
+
+        <section class="policy-section">
+            <h2><span class="section-number">07</span> No Guarantee of Security</h2>
+            <p>
+                CyberSafe is an awareness and informational tool.
+                It does not guarantee the detection of every scam,
+                phishing attempt, malicious website, fraudulent
+                message, or cybersecurity threat.
+            </p>
+            <p>
+                A result indicating that content appears safe
+                should not be treated as proof that it is safe.
+                Similarly, a warning should be considered an
+                indication to investigate further.
+            </p>
+            <p>
+                CyberSafe is not a replacement for professional
                 cybersecurity services, antivirus software,
-                enterprise security solutions, or independent
-                verification.
-            </p>
-            <p>
-                We do not guarantee that using CyberSafe will
-                prevent scams, phishing attacks, malware infections,
-                financial losses, identity theft, or other online
-                security incidents.
+                or independent security verification.
             </p>
         </section>
 
-        <section>
-            <h2>8. User-Submitted Content</h2>
+        <section class="policy-section">
+            <h2><span class="section-number">08</span> User-Submitted Content</h2>
             <p>
                 You remain responsible for the messages, URLs,
-                screenshots, and other content you submit through
-                CyberSafe. You should only submit content that
-                you are legally permitted to share.
+                screenshots, and other content you submit
+                through CyberSafe.
+            </p>
+            <p>By submitting content, you agree that:</p>
+            <ul>
+                <li>You have the right or permission to submit it.</li>
+                <li>Your submission does not violate applicable laws.</li>
+                <li>Your submission does not infringe another person's rights.</li>
+                <li>You will not intentionally submit harmful or unlawful content.</li>
+            </ul>
+        </section>
+
+        <section class="policy-section">
+            <h2><span class="section-number">09</span> Third-Party Services</h2>
+            <p>
+                CyberSafe may rely on third-party services to
+                support authentication, screenshot text extraction,
+                hosting, and other platform functions.
             </p>
             <p>
-                Avoid submitting passwords, banking credentials,
-                government identification numbers, private
-                conversations, or other highly sensitive information.
+                These services may be governed by their own
+                terms, privacy policies, and operational
+                requirements. CyberSafe is not responsible
+                for independent third-party services outside
+                its control.
             </p>
         </section>
 
-        <section>
-            <h2>9. Third-Party Services</h2>
+        <section class="policy-section">
+            <h2><span class="section-number">10</span> Intellectual Property</h2>
             <p>
-                CyberSafe may depend on third-party services,
-                including Supabase, Google authentication,
-                and Google Gemini API, to provide certain features.
+                Unless otherwise stated, the CyberSafe website,
+                branding, design, original content, and platform
+                materials are protected by applicable intellectual
+                property laws.
             </p>
             <p>
-                The availability and operation of these services
-                may depend on their respective providers. CyberSafe
-                is not responsible for independent changes,
-                interruptions, or policies of third-party providers.
-            </p>
-        </section>
-
-        <section>
-            <h2>10. Intellectual Property</h2>
-            <p>
-                Unless otherwise stated, the CyberSafe website
-                design, branding, original content, graphics,
-                and platform materials are owned by or used
-                with permission by CyberSafe.
-            </p>
-            <p>
-                You may not reproduce, distribute, modify,
-                or commercially exploit protected materials
-                without appropriate permission.
+                You may use the platform for personal and
+                educational purposes. You must not copy,
+                redistribute, commercially exploit, or modify
+                protected platform materials without appropriate
+                permission.
             </p>
         </section>
 
-        <section>
-            <h2>11. Service Availability</h2>
+        <section class="policy-section">
+            <h2><span class="section-number">11</span> Service Availability</h2>
             <p>
-                We aim to keep CyberSafe accessible and functional.
-                However, we do not guarantee uninterrupted availability.
+                We aim to keep CyberSafe available and functional.
+                However, uninterrupted access cannot be guaranteed.
+            </p>
+            <p>
                 Features may occasionally be unavailable due to
-                maintenance, technical problems, updates, or
-                third-party service interruptions.
+                maintenance, technical issues, service-provider
+                interruptions, or circumstances beyond our
+                reasonable control.
             </p>
         </section>
 
-        <section>
-            <h2>12. Limitation of Liability</h2>
+        <section class="policy-section">
+            <h2><span class="section-number">12</span> Limitation of Liability</h2>
             <p>
                 To the extent permitted by applicable law,
                 CyberSafe and its operators shall not be liable
-                for indirect, incidental, or consequential losses
-                arising from the use of, inability to use, or
-                reliance on the platform's results.
+                for losses arising from:
             </p>
+            <ul>
+                <li>Reliance on analysis results or automated assessments.</li>
+                <li>Scams, phishing attacks, or fraudulent activities by third parties.</li>
+                <li>Errors, omissions, or interruptions in platform functionality.</li>
+                <li>Unauthorised access resulting from circumstances beyond reasonable control.</li>
+                <li>Use or inability to use the platform.</li>
+            </ul>
             <p>
-                Nothing in these terms excludes liability that
-                cannot legally be excluded under applicable law.
-            </p>
-        </section>
-
-        <section>
-            <h2>13. Suspension and Termination</h2>
-            <p>
-                We may restrict, suspend, or terminate access
-                to CyberSafe where reasonably necessary to
-                protect the platform, users, or services,
-                investigate misuse, or comply with legal obligations.
+                Nothing in these terms excludes liability
+                that cannot legally be excluded under
+                applicable law.
             </p>
         </section>
 
-        <section>
-            <h2>14. Privacy</h2>
+        <section class="policy-section">
+            <h2><span class="section-number">13</span> Suspension and Termination</h2>
             <p>
-                Your use of CyberSafe is also governed by our
-                Privacy Policy, which explains how personal
-                information is collected, processed, and handled.
+                We may restrict or suspend access to CyberSafe
+                where reasonably necessary to protect the platform,
+                users, or services, or where these terms are
+                violated.
             </p>
             <p>
-                <a href="/privacy.html"
-                   style="color:#7dd3fc; text-decoration:none;">
-                    Read our Privacy Policy
-                </a>
+                Users may stop using the platform at any time.
+                Account-related requests can be sent to our
+                support email.
             </p>
         </section>
 
-        <section>
-            <h2>15. Changes to These Terms</h2>
+        <section class="policy-section">
+            <h2><span class="section-number">14</span> Privacy</h2>
             <p>
-                We may revise these Terms and Conditions when
-                necessary to reflect changes in our platform,
-                services, or legal requirements. Updated terms
-                will be published on this page with a revised
-                effective date.
+                Your use of CyberSafe is also governed by
+                our Privacy Policy, which explains how
+                information may be collected, used, and processed.
             </p>
             <p>
-                Your continued use of CyberSafe after updated
-                terms are published constitutes acceptance
+                Please review the Privacy Policy before
+                submitting personal information or content.
+            </p>
+            <div class="related-links">
+                <a href="/privacy.html">Read Privacy Policy</a>
+                <a href="/cookies.html">Read Cookie Policy</a>
+            </div>
+        </section>
+
+        <section class="policy-section">
+            <h2><span class="section-number">15</span> Changes to These Terms</h2>
+            <p>
+                We may revise these Terms & Conditions from
+                time to time to reflect changes in our platform,
+                services, or legal requirements.
+            </p>
+            <p>
+                Updated terms will be published on this page
+                with a revised effective date. Continued use
+                of CyberSafe after changes take effect
+                constitutes acceptance of the updated terms,
                 to the extent permitted by applicable law.
             </p>
         </section>
 
-        <section>
-            <h2>16. Governing Law</h2>
+        <section class="policy-section">
+            <h2><span class="section-number">16</span> Governing Law</h2>
             <p>
-                These Terms and Conditions are subject to
-                applicable laws of India. Any disputes will
-                be handled by the competent courts having
-                jurisdiction, subject to applicable law.
+                These Terms & Conditions shall be interpreted
+                in accordance with the applicable laws of India.
+            </p>
+            <p>
+                Any disputes shall be subject to the jurisdiction
+                of the competent courts in accordance with
+                applicable law.
             </p>
         </section>
 
-        <section>
-            <h2>17. Contact Information</h2>
-            <div class="contact">
+        <section class="policy-section">
+            <h2><span class="section-number">17</span> Contact Us</h2>
+            <div class="contact-box">
                 <p><strong>CyberSafe Support</strong></p>
                 <p>
                     Email:

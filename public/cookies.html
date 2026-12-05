@@ -6,7 +6,7 @@
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
 
     <title>Cookie Policy | CyberSafe</title>
-    <meta name="description" content="Learn how CyberSafe uses cookies and similar technologies to support website functionality, authentication, and user experience.">
+    <meta name="description" content="Learn how CyberSafe uses cookies and similar technologies.">
 
     <style>
         * {
@@ -16,178 +16,257 @@
         }
 
         body {
-            font-family: Arial, Helvetica, sans-serif;
-            background: #080f1e;
-            color: #dbe4f0;
-            line-height: 1.8;
+            font-family: "Segoe UI", Arial, sans-serif;
+            background: #f1f5fb;
+            color: #344054;
+            line-height: 1.75;
         }
 
+        /* Navigation */
         header {
-            background: #101b30;
-            border-bottom: 1px solid #263750;
-            padding: 20px 8%;
+            background: #ffffff;
+            border-bottom: 1px solid #e5eaf2;
+            position: sticky;
+            top: 0;
+            z-index: 10;
         }
 
         .navbar {
-            max-width: 1100px;
+            max-width: 1150px;
             margin: auto;
+            padding: 18px 25px;
             display: flex;
             justify-content: space-between;
             align-items: center;
-            gap: 15px;
         }
 
         .logo {
-            color: #ffffff;
+            color: #14213d;
             font-size: 25px;
-            font-weight: bold;
+            font-weight: 750;
             text-decoration: none;
+            letter-spacing: -0.6px;
         }
 
         .logo span {
-            color: #38bdf8;
+            color: #2878e5;
         }
 
         .back-link {
-            color: #7dd3fc;
+            color: #2878e5;
             text-decoration: none;
             font-size: 14px;
+            font-weight: 600;
+            padding: 9px 16px;
+            border-radius: 8px;
+            background: #edf5ff;
+            transition: 0.2s ease;
         }
 
         .back-link:hover {
-            color: #ffffff;
+            background: #dcecff;
         }
 
+        /* Main layout */
         main {
-            max-width: 900px;
-            margin: 55px auto;
+            max-width: 1000px;
+            margin: 48px auto;
             padding: 0 22px;
         }
 
         .policy-card {
-            background: #111e33;
-            border: 1px solid #263750;
-            border-radius: 16px;
-            padding: 45px;
+            background: #ffffff;
+            border: 1px solid #e5eaf2;
+            border-radius: 15px;
+            padding: 45px 55px;
+            box-shadow: 0 8px 30px rgba(24, 45, 80, 0.06);
         }
 
+        /* Page heading */
         .heading {
-            text-align: center;
-            margin-bottom: 35px;
-            padding-bottom: 25px;
-            border-bottom: 1px solid #2b3d57;
+            padding-bottom: 28px;
+            margin-bottom: 30px;
+            border-bottom: 1px solid #e9edf4;
         }
 
-        .heading h1 {
-            color: #ffffff;
-            font-size: 34px;
+        .eyebrow {
+            display: inline-block;
+            color: #2878e5;
+            background: #edf5ff;
+            padding: 5px 12px;
+            border-radius: 20px;
+            font-size: 11px;
+            font-weight: 700;
+            letter-spacing: 1px;
+            text-transform: uppercase;
+            margin-bottom: 13px;
+        }
+
+        h1 {
+            color: #14213d;
+            font-size: 36px;
+            font-weight: 750;
+            letter-spacing: -1px;
+            line-height: 1.3;
             margin-bottom: 10px;
         }
 
-        .heading p {
-            color: #94a3b8;
+        .updated {
+            color: #8994a7;
             font-size: 13px;
         }
 
+        /* Introduction */
         .intro {
-            color: #cbd5e1;
-            margin-bottom: 30px;
+            background: #f0f6ff;
+            border-left: 4px solid #3985e8;
+            padding: 19px 22px;
+            border-radius: 7px;
+            margin-bottom: 38px;
+            color: #43546d;
+            font-size: 15px;
         }
 
-        section {
-            margin-bottom: 28px;
+        /* Policy sections */
+        .policy-section {
+            margin-bottom: 31px;
         }
 
-        section h2 {
-            color: #7dd3fc;
-            font-size: 19px;
-            margin-bottom: 10px;
-        }
-
-        section p {
-            color: #cbd5e1;
+        .policy-section h2 {
+            display: flex;
+            align-items: center;
+            gap: 12px;
+            color: #172b4d;
+            font-size: 18px;
+            font-weight: 700;
             margin-bottom: 12px;
-            font-size: 15px;
         }
 
-        ul {
-            padding-left: 25px;
-            color: #cbd5e1;
+        .section-number {
+            min-width: 29px;
+            height: 29px;
+            display: inline-flex;
+            justify-content: center;
+            align-items: center;
+            border-radius: 8px;
+            background: #eaf2ff;
+            color: #2878e5;
+            font-size: 12px;
+            font-weight: 750;
         }
 
-        li {
-            margin-bottom: 7px;
-            font-size: 15px;
+        .policy-section p {
+            color: #566477;
+            font-size: 14.5px;
+            margin-bottom: 11px;
+        }
+
+        .policy-section ul {
+            padding-left: 23px;
+            margin: 10px 0 14px;
+        }
+
+        .policy-section li {
+            color: #566477;
+            font-size: 14.5px;
+            margin-bottom: 8px;
+            padding-left: 3px;
+        }
+
+        .policy-section li::marker {
+            color: #3985e8;
         }
 
         strong {
-            color: #ffffff;
+            color: #263b5a;
         }
 
-        .contact {
-            background: #172942;
-            border: 1px solid #2c4564;
-            padding: 20px;
+        a {
+            color: #2878e5;
+        }
+
+        a:hover {
+            color: #1458b5;
+        }
+
+        /* Contact section */
+        .contact-box {
+            background: #f7f9fd;
+            border: 1px solid #e5eaf2;
             border-radius: 10px;
+            padding: 20px 23px;
         }
 
-        .contact a {
-            color: #7dd3fc;
-            text-decoration: none;
+        .contact-box p {
+            margin-bottom: 6px;
         }
 
-        .contact a:hover {
-            text-decoration: underline;
-        }
-
-        .policy-links {
+        .related-links {
             display: flex;
             flex-wrap: wrap;
-            gap: 18px;
-            margin-top: 15px;
+            gap: 12px;
+            margin-top: 14px;
         }
 
-        .policy-links a {
-            color: #7dd3fc;
+        .related-links a {
             text-decoration: none;
+            background: #edf5ff;
+            padding: 8px 14px;
+            border-radius: 7px;
+            font-size: 13px;
+            font-weight: 600;
         }
 
-        .policy-links a:hover {
-            text-decoration: underline;
+        .related-links a:hover {
+            background: #dcecff;
         }
 
+        /* Footer */
         footer {
             text-align: center;
             padding: 25px 15px;
-            border-top: 1px solid #263750;
-            color: #94a3b8;
+            color: #8490a3;
             font-size: 13px;
+            border-top: 1px solid #e3e9f2;
+            background: #ffffff;
         }
 
-        @media (max-width: 600px) {
-            header {
-                padding: 17px 20px;
+        /* Responsive */
+        @media (max-width: 650px) {
+            .navbar {
+                padding: 15px 18px;
             }
 
             .logo {
-                font-size: 21px;
+                font-size: 22px;
+            }
+
+            .back-link {
+                font-size: 12px;
+                padding: 8px 11px;
             }
 
             main {
-                margin: 30px auto;
-                padding: 0 14px;
+                margin: 25px auto;
+                padding: 0 13px;
             }
 
             .policy-card {
-                padding: 25px 19px;
+                padding: 27px 19px;
+                border-radius: 11px;
             }
 
-            .heading h1 {
-                font-size: 27px;
+            h1 {
+                font-size: 29px;
             }
 
-            section h2 {
-                font-size: 17px;
+            .policy-section h2 {
+                font-size: 16px;
+            }
+
+            .policy-section p,
+            .policy-section li {
+                font-size: 14px;
             }
         }
     </style>
@@ -206,153 +285,148 @@
     <article class="policy-card">
 
         <div class="heading">
+            <span class="eyebrow">Legal Information</span>
             <h1>Cookie Policy</h1>
-            <p>Effective Date: December 5, 2026</p>
-            <p>Last Updated: December 5, 2026</p>
+            <p class="updated">
+                Effective Date: December 5, 2026
+                &nbsp; | &nbsp;
+                Last Updated: December 5, 2026
+            </p>
         </div>
 
-        <p class="intro">
+        <div class="intro">
             This Cookie Policy explains how CyberSafe uses cookies
             and similar technologies when you visit or use our website.
-            These technologies may help maintain website functionality,
-            support authentication, and improve the user experience.
-        </p>
+            It describes the purposes for which these technologies
+            may be used and how you can manage them.
+        </div>
 
-        <section>
-            <h2>1. What Are Cookies?</h2>
+        <section class="policy-section">
+            <h2><span class="section-number">01</span> What Are Cookies?</h2>
             <p>
                 Cookies are small text files that websites may store
-                on your browser or device. They can help websites
-                remember certain information, maintain sessions,
-                and support different website features.
+                on your browser or device. They help websites remember
+                information, maintain sessions, and support different
+                website features.
             </p>
         </section>
 
-        <section>
-            <h2>2. Why Cookies and Similar Technologies Are Used</h2>
+        <section class="policy-section">
+            <h2><span class="section-number">02</span> How CyberSafe Uses Cookies</h2>
             <p>
-                Depending on the services and features enabled,
                 CyberSafe and its service providers may use cookies
-                or similar technologies for purposes such as:
+                and similar technologies to support website functionality,
+                security, and user experience.
             </p>
             <ul>
-                <li>Supporting user authentication and login sessions.</li>
-                <li>Maintaining essential website functionality.</li>
-                <li>Remembering relevant session information.</li>
-                <li>Supporting website security and preventing misuse.</li>
-                <li>Improving website performance and reliability where applicable.</li>
+                <li>Maintain user authentication and login sessions.</li>
+                <li>Support essential website functionality.</li>
+                <li>Remember relevant session information.</li>
+                <li>Support website security and prevent misuse.</li>
+                <li>Improve website performance where applicable.</li>
             </ul>
         </section>
 
-        <section>
-            <h2>3. Types of Cookies</h2>
+        <section class="policy-section">
+            <h2><span class="section-number">03</span> Types of Cookies</h2>
 
-            <p><strong>Essential Cookies:</strong></p>
+            <p><strong>Essential Cookies</strong></p>
             <p>
-                These may be required for basic website functionality,
-                authentication, session management, and security.
+                These may be necessary for core website functions,
+                including authentication, session management,
+                and security.
             </p>
 
-            <p><strong>Functional Cookies:</strong></p>
+            <p><strong>Functional Cookies</strong></p>
             <p>
-                These may help remember certain preferences or
-                settings to provide a more convenient experience.
+                These technologies may remember certain preferences
+                or settings to provide a more convenient experience.
             </p>
 
-            <p><strong>Analytics Cookies:</strong></p>
+            <p><strong>Analytics Cookies</strong></p>
             <p>
-                These may be used to understand website usage
-                and improve performance if analytics services
-                are implemented.
+                If analytics services are implemented, these
+                technologies may help us understand website usage
+                and identify areas for improvement.
             </p>
         </section>
 
-        <section>
-            <h2>4. Authentication and Third-Party Services</h2>
+        <section class="policy-section">
+            <h2><span class="section-number">04</span> Authentication and Third-Party Services</h2>
             <p>
                 CyberSafe uses Supabase for authentication and
-                Google Sign-In as an available login option.
+                provides Google Sign-In as a login option.
                 These services may use cookies, browser storage,
                 or similar technologies to support authentication
                 and related functionality.
             </p>
             <p>
-                Third-party providers manage their own technologies
-                according to their respective privacy policies.
+                Third-party providers manage their technologies
+                according to their own privacy policies.
             </p>
         </section>
 
-        <section>
-            <h2>5. Browser Storage and Similar Technologies</h2>
+        <section class="policy-section">
+            <h2><span class="section-number">05</span> Browser Storage Technologies</h2>
             <p>
-                In addition to cookies, websites and authentication
-                services may use browser storage mechanisms such as
-                local storage or session storage to maintain
-                application state, session information, or preferences.
-            </p>
-            <p>
-                These technologies are different from traditional
-                cookies but may serve related purposes.
+                In addition to cookies, CyberSafe or its service
+                providers may use browser storage technologies,
+                including local storage and session storage.
+                These technologies may help maintain application
+                state, session information, or user preferences.
             </p>
         </section>
 
-        <section>
-            <h2>6. Managing Cookies</h2>
+        <section class="policy-section">
+            <h2><span class="section-number">06</span> Managing Cookies</h2>
             <p>
-                Most modern web browsers allow users to view,
-                block, restrict, or delete cookies through
-                their browser settings.
+                Most modern web browsers allow users to manage
+                cookies through their privacy or security settings.
+                You can generally view, block, restrict, or delete
+                cookies using your browser controls.
             </p>
             <p>
-                You can manage cookie permissions through
-                your browser's privacy or security settings.
-                Blocking certain cookies or storage technologies
-                may affect login sessions or other website features.
+                Disabling certain cookies or storage technologies
+                may affect login sessions and some website features.
             </p>
         </section>
 
-        <section>
-            <h2>7. Third-Party Cookie Policies</h2>
+        <section class="policy-section">
+            <h2><span class="section-number">07</span> Third-Party Privacy Policies</h2>
             <p>
-                Some functionality on CyberSafe depends on
-                third-party services. These providers may use
-                their own cookies or similar technologies.
-                Their practices are governed by their respective
-                policies.
+                CyberSafe relies on certain third-party services.
+                Their use of cookies and similar technologies is
+                governed by their respective policies.
             </p>
             <ul>
                 <li>
                     <a href="https://supabase.com/privacy"
-                       target="_blank"
-                       rel="noopener noreferrer"
-                       style="color:#7dd3fc;">
+                       target="_blank" rel="noopener noreferrer">
                         Supabase Privacy Policy
                     </a>
                 </li>
                 <li>
                     <a href="https://policies.google.com/privacy"
-                       target="_blank"
-                       rel="noopener noreferrer"
-                       style="color:#7dd3fc;">
+                       target="_blank" rel="noopener noreferrer">
                         Google Privacy Policy
                     </a>
                 </li>
             </ul>
         </section>
 
-        <section>
-            <h2>8. Changes to This Cookie Policy</h2>
+        <section class="policy-section">
+            <h2><span class="section-number">08</span> Changes to This Cookie Policy</h2>
             <p>
-                We may update this Cookie Policy when our website,
-                services, or use of cookies and similar technologies
-                changes. Any updates will be published on this page
-                with a revised effective date.
+                We may update this Cookie Policy to reflect changes
+                in our website, services, or use of cookies and
+                similar technologies. Updated versions will be
+                published on this page with a revised effective date.
             </p>
         </section>
 
-        <section>
-            <h2>9. Contact Information</h2>
-            <div class="contact">
+        <section class="policy-section">
+            <h2><span class="section-number">09</span> Contact Us</h2>
+            <div class="contact-box">
                 <p><strong>CyberSafe Support</strong></p>
                 <p>
                     Email:
@@ -369,9 +443,10 @@
             </div>
         </section>
 
-        <section>
-            <h2>10. Related Policies</h2>
-            <div class="policy-links">
+        <section class="policy-section">
+            <h2><span class="section-number">10</span> Related Policies</h2>
+            <p>Read our other website policies:</p>
+            <div class="related-links">
                 <a href="/privacy.html">Privacy Policy</a>
                 <a href="/terms.html">Terms & Conditions</a>
             </div>
