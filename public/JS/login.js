@@ -459,7 +459,7 @@ document.addEventListener("DOMContentLoaded", function () {
             if (busy) return;
 
             clearMessage();
-            setBusy(true, "Connecting to Google...");
+            setBusy(true, "Authenticating...");
 
             try {
                 const { error } = await client.auth.signInWithOAuth({
