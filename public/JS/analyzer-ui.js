@@ -1,12 +1,3 @@
-
-/* =====================================================
-   CYBERSAFE ANALYZER
-   Animated Risk Score Edition
-   ===================================================== */
-
-
-/* ================= DOM ELEMENTS ================= */
-
 const messagePanel = document.getElementById("messagePanel");
 const urlPanel = document.getElementById("urlPanel");
 const imagePanel = document.getElementById("imagePanel");
@@ -42,128 +33,13 @@ const detectedText =
 const ocrConfidence =
     document.getElementById("ocrConfidence");
 
-
-/* ================= VARIABLES ================= */
-
+    
 let currentType = "message";
-let scoreAnimationFrame = null;
 
-
-/* =====================================================
-   ANIMATED RISK SCORE
-   ===================================================== */
-
-function animateRiskScore(targetScore) {
-
-    const circle = document.querySelector(".risk-circle");
-
-    const score = Math.max(
-        0,
-        Math.min(100, Number(targetScore) || 0)
-    );
-
-    // Stop any previous animation
-    if (scoreAnimationFrame) {
-        cancelAnimationFrame(scoreAnimationFrame);
-    }
-
-    const duration = 1600;
-    const startTime = performance.now();
-
-    const targetAngle = (score / 100) * 360;
-
-    // Start from zero
-    riskScore.textContent = "0";
-
-    if (circle) {
-        circle.style.background =
-            "conic-gradient(from -90deg, #edf2f8 0deg, #edf2f8 360deg)";
-    }
-
-    function animate(currentTime) {
-
-        const elapsed = currentTime - startTime;
-
-        const progress = Math.min(
-            elapsed / duration,
-            1
-        );
-
-        // Smooth ease-out effect
-        const easedProgress =
-            1 - Math.pow(1 - progress, 3);
-
-        const currentScore = Math.round(
-            score * easedProgress
-        );
-
-        const currentAngle =
-            targetAngle * easedProgress;
-
-        // Animate score number
-        riskScore.textContent = currentScore;
-
-        // Animate circular ring
-        if (circle) {
-
-            circle.style.background = `
-                conic-gradient(
-                    from -90deg,
-                    #1769ff 0deg,
-                    #7057ff ${currentAngle}deg,
-                    #edf2f8 ${currentAngle}deg,
-                    #edf2f8 360deg
-                )
-            `;
-
-        }
-
-        if (progress < 1) {
-
-            scoreAnimationFrame =
-                requestAnimationFrame(animate);
-
-        } else {
-
-            // Ensure exact final score
-            riskScore.textContent = score;
-
-            scoreAnimationFrame = null;
-
-        }
-
-    }
-
-    scoreAnimationFrame =
-        requestAnimationFrame(animate);
-
-}
-
-
-/* =====================================================
-   RISK LEVEL ANIMATION
-   ===================================================== */
-
-function animateRiskLevel() {
-
-    riskLevel.classList.remove("risk-level-animate");
-
-    // Restart CSS animation
-    void riskLevel.offsetWidth;
-
-    riskLevel.classList.add("risk-level-animate");
-
-}
-
-
-/* =====================================================
-   SHARED URL HANDLING
-   ===================================================== */
+// CyberSafe: handle a URL shared from another app
 
 async function handleSharedURL() {
-
-    const params =
-        new URLSearchParams(window.location.search);
+    const params = new URLSearchParams(window.location.search);
 
     const sharedURL =
         params.get("sharedUrl") ||
@@ -175,83 +51,52 @@ async function handleSharedURL() {
 
     if (!pendingURL) return;
 
-    sessionStorage.setItem(
-        "cybersafe_pending_url",
-        pendingURL
-    );
+    // Preserve the URL until authentication and analysis finish
+    sessionStorage.setItem("cybersafe_pending_url", pendingURL);
 
-    const urlTab =
-        document.querySelector('.tab[data-type="url"]');
+    // Select the URL tab and fill in the shared link
+    const urlTab = document.querySelector('.tab[data-type="url"]');
 
-    if (urlTab) {
-        urlTab.click();
-    }
+    if (urlTab) urlTab.click();
 
     urlInput.value = pendingURL;
 
     try {
-
         const client = window.supabaseClient;
 
         if (!client) {
-
-            alert(
-                "Please log in to CyberSafe to analyze this link."
-            );
-
+            alert("Please log in to CyberSafe to analyze this link.");
             window.location.href =
                 "/login.html?next=" +
                 encodeURIComponent("/analyzer.html");
-
             return;
-
         }
 
-        const { data, error } =
-            await client.auth.getUser();
+        const { data, error } = await client.auth.getUser();
 
         if (error || !data.user) {
-
             window.location.href =
                 "/login.html?next=" +
                 encodeURIComponent("/analyzer.html");
-
             return;
-
         }
 
-        // Start existing URL analysis
+        // Start the existing analyzer
         analyzeButton.click();
 
-        sessionStorage.removeItem(
-            "cybersafe_pending_url"
-        );
+        // Clear the saved URL after starting analysis
+        sessionStorage.removeItem("cybersafe_pending_url");
 
     } catch (error) {
-
-        console.error(
-            "Shared URL handling failed:",
-            error
-        );
-
-        alert(
-            "Unable to verify your login. Please try again."
-        );
-
+        console.error("Shared URL handling failed:", error);
+        alert("Unable to verify your login. Please try again.");
     }
-
 }
 
-
-window.addEventListener(
-    "DOMContentLoaded",
-    handleSharedURL
-);
+window.addEventListener("DOMContentLoaded", handleSharedURL);
 
 
-/* =====================================================
-   TABS
-   ===================================================== */
+/* ================= TABS ================= */
 
 tabs.forEach(tab => {
 
@@ -286,9 +131,7 @@ tabs.forEach(tab => {
 });
 
 
-/* =====================================================
-   CHARACTER COUNT
-   ===================================================== */
+/* ================= CHARACTER COUNT ================= */
 
 messageInput.addEventListener("input", () => {
 
@@ -298,9 +141,7 @@ messageInput.addEventListener("input", () => {
 });
 
 
-/* =====================================================
-   IMAGE PREVIEW
-   ===================================================== */
+/* ================= IMAGE PREVIEW ================= */
 
 imageInput.addEventListener("change", () => {
 
@@ -326,9 +167,7 @@ imageInput.addEventListener("change", () => {
 });
 
 
-/* =====================================================
-   ANALYZE BUTTON
-   ===================================================== */
+/* ================= ANALYZE ================= */
 
 analyzeButton.addEventListener("click", async () => {
 
@@ -342,14 +181,6 @@ analyzeButton.addEventListener("click", async () => {
 
         input = messageInput.value.trim();
 
-        if (!input) {
-
-            alert("Please enter a message to analyze.");
-
-            return;
-
-        }
-
     }
 
 
@@ -359,20 +190,10 @@ analyzeButton.addEventListener("click", async () => {
 
         input = urlInput.value.trim();
 
-        if (!input) {
-
-            alert("Please enter a URL to analyze.");
-
-            return;
-
-        }
-
     }
 
 
-    /* =================================================
-       SCREENSHOT / GEMINI OCR
-       ================================================= */
+    /* ================= SCREENSHOT / AI ================= */
 
     if (currentType === "image") {
 
@@ -387,7 +208,6 @@ analyzeButton.addEventListener("click", async () => {
         }
 
         loading.style.display = "block";
-
         resultSection.style.display = "none";
 
         document.querySelector(".loading p").textContent =
@@ -395,9 +215,14 @@ analyzeButton.addEventListener("click", async () => {
 
         try {
 
+            /* Create FormData */
+
             const formData = new FormData();
 
             formData.append("image", file);
+
+
+            /* Send image to Node.js backend */
 
             const response = await fetch(
                 "/api/analyze-image",
@@ -407,6 +232,9 @@ analyzeButton.addEventListener("click", async () => {
                 }
             );
 
+
+            /* Check server response */
+
             if (!response.ok) {
 
                 throw new Error(
@@ -415,31 +243,42 @@ analyzeButton.addEventListener("click", async () => {
 
             }
 
+
+            /* Get AI result */
+
             const aiResult =
                 await response.json();
 
+
+            /* Actual extracted text */
+
             const extractedText =
                 aiResult.extractedText || "";
+
+
+            /* AI extraction confidence */
 
             const confidence = Math.round(
                 (Number(aiResult.confidence) || 0) * 100
             );
 
 
-            /* ================= SHOW OCR RESULT ================= */
+            /* ================= SHOW SCREENSHOT RESULT ================= */
 
             detectedText.textContent =
                 extractedText ||
                 "No readable text detected.";
 
+
             detectedContentBox.style.display =
                 "block";
+
 
             ocrConfidence.textContent =
                 `${confidence}%`;
 
 
-            /* ================= NO TEXT DETECTED ================= */
+            /* ================= ANALYZE EXTRACTED TEXT ================= */
 
             if (!extractedText.trim()) {
 
@@ -470,13 +309,14 @@ analyzeButton.addEventListener("click", async () => {
                 "Analyzing extracted text...";
 
 
-            // Preserve existing processing delay
+            /* Small professional loading delay */
+
             await new Promise(resolve =>
                 setTimeout(resolve, 4500)
-            );
+            )
 
 
-            /* ================= EXISTING RISK ENGINE ================= */
+            /* Send AI-extracted text to existing risk engine */
 
             const result =
                 analyzeInput(
@@ -485,7 +325,12 @@ analyzeButton.addEventListener("click", async () => {
                 );
 
 
+            /* Hide loading */
+
             loading.style.display = "none";
+
+
+            /* Display risk result */
 
             displayResult(result);
 
@@ -511,9 +356,8 @@ analyzeButton.addEventListener("click", async () => {
     }
 
 
-    /* =================================================
-       MESSAGE URL VALIDATION
-       ================================================= */
+
+    /* ================= MESSAGE URL VALIDATION ================= */
 
     if (currentType === "message") {
 
@@ -529,15 +373,11 @@ analyzeButton.addEventListener("click", async () => {
             );
 
             return;
-
         }
-
     }
 
 
-    /* =================================================
-       URL VALIDATION
-       ================================================= */
+    /* ================= URL VALIDATION ================= */
 
     if (currentType === "url") {
 
@@ -552,13 +392,12 @@ analyzeButton.addEventListener("click", async () => {
                 parsedURL.protocol === "https:") &&
                 parsedURL.hostname.includes(".");
 
-        }
-
-        catch (error) {
+        } catch (error) {
 
             validURL = false;
 
         }
+
 
         if (!validURL) {
 
@@ -573,9 +412,7 @@ analyzeButton.addEventListener("click", async () => {
     }
 
 
-    /* =================================================
-       NORMAL ANALYSIS LOADING
-       ================================================= */
+    /* ================= NORMAL ANALYSIS ================= */
 
     loading.style.display = "block";
 
@@ -585,17 +422,11 @@ analyzeButton.addEventListener("click", async () => {
         document.querySelector(".loading p");
 
     const analysisSteps = [
-
         "Reading the submitted content...",
-
         "Checking suspicious patterns...",
-
         "Analyzing security indicators...",
-
         "Calculating risk score...",
-
         "Preparing security recommendations..."
-
     ];
 
     let stepIndex = 0;
@@ -617,7 +448,8 @@ analyzeButton.addEventListener("click", async () => {
     }, 850);
 
 
-    // Preserve existing analysis delay
+    /* Keep the analysis screen visible for about 4.5 seconds */
+
     await new Promise(resolve =>
         setTimeout(resolve, 4500)
     );
@@ -625,10 +457,7 @@ analyzeButton.addEventListener("click", async () => {
     clearInterval(stepTimer);
 
 
-    /* =================================================
-       EXISTING RISK ENGINE
-       DO NOT CHANGE THE SCORING LOGIC
-       ================================================= */
+    /* Existing risk engine */
 
     const result =
         analyzeInput(
@@ -637,39 +466,38 @@ analyzeButton.addEventListener("click", async () => {
         );
 
 
+    /* Hide loading */
+
     loading.style.display = "none";
+
+
+    /* Show result */
 
     displayResult(result);
 
 });
 
 
-/* =====================================================
-   DISPLAY RESULT
-   ===================================================== */
+/* ================= DISPLAY RESULT ================= */
 
 function displayResult(result) {
 
     resultSection.style.display = "block";
 
 
-    /* ================= RESET ANIMATION ================= */
+    /* Score */
 
-    riskScore.textContent = "0";
-
-    riskLevel.classList.remove("risk-level-animate");
-
-
-    /* ================= ANIMATED SCORE ================= */
-
-    animateRiskScore(result.score);
+    riskScore.textContent =
+        result.score;
 
 
-    /* ================= RISK LEVEL ================= */
+    /* Level */
 
     riskLevel.textContent =
         result.level;
 
+
+    /* ================= LEVEL ================= */
 
     if (result.level === "HIGH") {
 
@@ -702,14 +530,7 @@ function displayResult(result) {
     }
 
 
-    /* ================= ANIMATE RISK LEVEL ================= */
-
-    animateRiskLevel();
-
-
-    /* =====================================================
-       REASONS
-       ===================================================== */
+    /* ================= REASONS ================= */
 
     riskReasons.innerHTML = "";
 
@@ -726,9 +547,7 @@ function displayResult(result) {
     });
 
 
-    /* =====================================================
-       RECOMMENDATIONS
-       ===================================================== */
+    /* ================= RECOMMENDATIONS ================= */
 
     recommendations.innerHTML = "";
 
@@ -745,9 +564,7 @@ function displayResult(result) {
     });
 
 
-    /* =====================================================
-       SMOOTH SCROLL
-       ===================================================== */
+    /* ================= SCROLL ================= */
 
     resultSection.scrollIntoView({
 
@@ -758,8 +575,3 @@ function displayResult(result) {
     });
 
 }
-
-
-/* =====================================================
-   END OF CYBERSAFE ANALYZER
-   ===================================================== */
