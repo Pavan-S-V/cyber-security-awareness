@@ -473,7 +473,7 @@ document.addEventListener("DOMContentLoaded", function () {
                 if (error) throw error;
 
             } catch (error) {
-                console.error("Google sign-in error:", error);
+                console.error("Authentication error:", error);
                 showMessage(friendlyError(error), "error");
                 setBusy(false);
             }
